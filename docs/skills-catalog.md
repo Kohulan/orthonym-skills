@@ -70,15 +70,16 @@ regression suites for scientific or algorithmic output, before trusting a test y
 **Wire up:** nothing.
 
 ### `test-gate`
-A test earns its place only if some wrong code makes it fail. Before a new test lands it must name
-the behaviour it protects, the bug that breaks it, why existing tests miss that bug, and any
-test-only seam it needs. In review, each test gets the cheap wrong versions of its code run against
-it: always refuse and always allow for a guard, empty output for a check that loops over outputs, no
-lock with overlapping callers for concurrency, `<` ↔ `<=` for a limit. A test must also pass on every
-right version: no asserting private calls, no sleeps, real clocks or unseeded randomness, one
-behaviour per test. **Triggers:** "add a test for", "review these tests", "is this test enough",
-fail-closed guards, concurrency tests, boundary comparisons, flaky tests, mocks or fixtures that
-already hold the answer. **Wire up:** nothing.
+A test earns its place only if some wrong code makes it fail. Before a new test lands it must name the
+behaviour it protects, the bug that breaks it, why existing tests miss that bug, any test-only seam it
+needs, and why it is stable. In review, each test gets the cheap wrong versions of its code run
+against it: always refuse and always allow for a guard, empty output for a check that loops over
+outputs, no lock with overlapping callers for concurrency, `<` ↔ `<=` and the limit off by one for a
+limit. A test must also pass on every right version: no asserting private calls, no sleeps, real
+clocks or unseeded randomness. A new test answers five questions; the fifth, stable, covers that half.
+**Triggers:** "add a test for", "review these tests", "is this test enough", fail-closed guards,
+concurrency tests, boundary comparisons, flaky tests, mocks or fixtures that already hold the answer.
+**Wire up:** nothing.
 
 ### `change-asserted-value`
 Use whenever a change would alter a committed expected value — a golden file, snapshot, asserted label,

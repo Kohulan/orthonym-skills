@@ -203,7 +203,7 @@ Ready to use. No setup.
 | [`enumerate-first`](skills/enumerate-first/) | "Probably unreachable", "edge case", "unlikely to matter" | Enumerate the space and count. The count is the answer. |
 | [`verify-source`](skills/verify-source/) | "The spec says…", "per IUPAC / RFC / ISO…" | Open the source, cite the section. Never a note that quotes it. |
 | [`prove-invariant`](skills/prove-invariant/) | A suite passes but you are not sure the values are *right* | Derive the invariant the output must satisfy and test that. |
-| [`test-gate`](skills/test-gate/) | Writing a regression test, or reviewing tests in a PR | Name the cheapest wrong code, run it, and see the test fail. A guard needs both directions tested. |
+| [`test-gate`](skills/test-gate/) | Writing a regression test, or reviewing tests in a PR | Name the cheapest wrong code, run it, and see the test fail. A guard needs both directions tested. Right code must still pass: no sleeps, real clocks or private calls. |
 | [`change-asserted-value`](skills/change-asserted-value/) | A change would move a golden file, snapshot, or asserted label | Answer "which is wrong, the code or the expectation?" with evidence first; anything weaker ships labelled unverified. A bulk regeneration lists every changed value first. |
 | [`bounded-goals`](skills/bounded-goals/) | Writing success criteria with more than one metric | One objective, explicit bounds on the rest. Multi-objective loops thrash. |
 | [`council`](skills/council/) | "Which option?", "what next?", "is X worth it?", "your call" | Search first, three or more named voices, one recorded call with a flip condition. |
